@@ -4,3 +4,9 @@
 Stage only the HTML and logo. Limit pushes to those files and this workflow. Local staging and markup checks passed. Verify deployed bytes with bounded retries. No model configuration or administration files belong in the site.
 
 The staged diff passed whitespace checks. GitHub checks and post-merge execution remain separate evidence. Roll back through a reviewed PR while preserving security restrictions.
+
+## Validate ISP staging on PRs and check the upload before deployment · December 15, 2026
+
+Keep HTML and the logo as the only public files. Validate staging with read-only PR permissions. Check the upload ID and allow ten seconds for indexing without reissuing a deployment. Local staging, syntax and workflow policy checks passed. A fixed delay cannot guarantee API availability. Added read-only PR checks for workflow syntax, action pins, timeouts, writes, error suppression and push filters.
+
+The staged diff passed whitespace checks. GitHub checks and post-merge execution remain separate evidence. Roll back through a reviewed PR while preserving security restrictions.
