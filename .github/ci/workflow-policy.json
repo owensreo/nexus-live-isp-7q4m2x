@@ -1,0 +1,21 @@
+{
+  "deploy-pages.yml": {
+    "push": {
+      "branches": [
+        "main"
+      ],
+      "paths": [
+        "index.html",
+        "assets/blue-ridge-systems-consulting-logo-wide.svg",
+        ".github/workflows/deploy-pages.yml",
+        ".github/ci/stage.sh"
+      ]
+    },
+    "write": {
+      "deploy": [
+        "id-token",
+        "pages"
+      ]
+    }
+  }
+}
