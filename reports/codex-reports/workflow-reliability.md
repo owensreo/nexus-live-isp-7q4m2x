@@ -16,3 +16,9 @@ The staged diff passed whitespace checks. GitHub checks and post-merge execution
 Grant Actions read access only to deployment. Poll this run for the expected nonempty, unexpired artifact instead of sleeping a fixed interval. Fail before deployment on unavailable content. Local lint and five readiness cases passed.
 
 The staged diff passed whitespace checks. GitHub checks and post-merge execution remain separate evidence. Roll back through a reviewed PR while preserving security restrictions.
+
+## Protect CI triggers, required jobs and deployment conditions · December 15, 2026
+
+Compare all workflow event filters, schedules, manual availability, job IDs, conditions, deployment targets and timeout ceilings against reviewed policy. Add eleven negative cases that run with the existing checks. Local actionlint, policy validation and regression tests passed. Production triggers are unchanged.
+
+The staged diff passed whitespace checks. GitHub checks and post-merge execution remain separate evidence. Roll back through a reviewed PR while preserving security restrictions.
