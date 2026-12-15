@@ -41,6 +41,7 @@ jobs:
     if: github.event_name != 'pull_request'
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     timeout-minutes: 10
@@ -67,14 +68,25 @@ jobs:
         with:
           path: _site
 
-      - name: Validate upload and allow for artifact indexing
+      - name: Wait for the uploaded Pages artifact
         env:
+          GH_TOKEN: ${{ github.token }}
           ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
         run: |
           set -euo pipefail
           [[ $ARTIFACT_ID =~ ^[1-9][0-9]*$ ]]
-          # The Pages API can lag a successful upload. Do not dispatch a second deployment.
-          sleep 10
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages"
+          for delay in 1 2 4 8 15 0; do
+            if timeout 10s gh api "$endpoint" |
+              jq -e --arg id "$ARTIFACT_ID" 'any(.artifacts[];
+                (.id | tostring) == $id and .name == "github-pages" and
+                .expired == false and .size_in_bytes > 0)' >/dev/null; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          echo "::error::The uploaded Pages artifact is unavailable for this run."
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment

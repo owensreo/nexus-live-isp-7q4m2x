@@ -10,3 +10,9 @@ The staged diff passed whitespace checks. GitHub checks and post-merge execution
 Keep HTML and the logo as the only public files. Validate staging with read-only PR permissions. Check the upload ID and allow ten seconds for indexing without reissuing a deployment. Local staging, syntax and workflow policy checks passed. A fixed delay cannot guarantee API availability. Added read-only PR checks for workflow syntax, action pins, timeouts, writes, error suppression and push filters.
 
 The staged diff passed whitespace checks. GitHub checks and post-merge execution remain separate evidence. Roll back through a reviewed PR while preserving security restrictions.
+
+## Wait for the exact Pages artifact before deployment · December 15, 2026
+
+Grant Actions read access only to deployment. Poll this run for the expected nonempty, unexpired artifact instead of sleeping a fixed interval. Fail before deployment on unavailable content. Local lint and five readiness cases passed.
+
+The staged diff passed whitespace checks. GitHub checks and post-merge execution remain separate evidence. Roll back through a reviewed PR while preserving security restrictions.
