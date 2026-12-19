@@ -18,6 +18,10 @@ def check(path, policy):
     if events != expected.get("events", {}) or ("workflow_dispatch" in triggers) != expected.get("manual", False):
         raise ValueError(f"{path}: review event or filter changes")
     jobs = workflow["jobs"]
+    if path.name == 'deploy-pages.yml':
+        lock = {'group': "pages-${{ github.event.pull_request.number || 'production' }}", 'cancel-in-progress': "${{ github.event_name == 'pull_request' }}"}
+        if workflow.get('concurrency') != lock:
+            raise ValueError('Active Pages deployments must finish')
     required = expected.get("jobs", {})
     if set(required) != set(jobs):
         raise ValueError(f"{path}: review job additions or removals")

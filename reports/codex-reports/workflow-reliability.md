@@ -22,3 +22,10 @@ The staged diff passed whitespace checks. GitHub checks and post-merge execution
 Compare all workflow event filters, schedules, manual availability, job IDs, conditions, deployment targets and timeout ceilings against reviewed policy. Add eleven negative cases that run with the existing checks. Local actionlint, policy validation and regression tests passed. Production triggers are unchanged.
 
 The staged diff passed whitespace checks. GitHub checks and post-merge execution remain separate evidence. Roll back through a reviewed PR while preserving security restrictions.
+
+## Protect active Pages deployments from cancellation · December 18, 2026
+
+Serialize production deployments. Only superseded pull request checks can cancel. Keep existing triggers, artifact checks and live verification.
+
+Workflow lint, cancellation regression and isolated site staging passed locally. GitHub results are tracked on the associated PR.
+Revert through a signed PR if necessary. No live failure injection or credential rotation was performed.
